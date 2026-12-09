@@ -14,11 +14,13 @@ Banbury mixer multi-compound rotor torque and Mooney viscosity micro-batch align
 - SQLite WAL recipe version store, idempotent commit ledger, and optimistic-lock rollback (`mix_snapshot_wal`).
 - Pre/post reconciliation ledger and quarantine audit feed (`mooney_audit_diff`).
 - Five-way equivalence verifier and linear `tracemalloc` benchmark (`mix_parity_runner`).
+- Shadow recipe trial gate (`recipe_shadow_gate`): dry-run side-by-side Mooney judgments for a candidate recipe without any formal-ledger writes, order-invariant replay for concurrent out-of-order truck reports, 1000-record time/memory budget enforcement, and an automated PUBLISH / CONTINUE_TRIAL / RETRACT switch decision.
 
 ## Quick Start
 
 ```bash
 PYTHONPATH=src python3 -m mooney_mix_align.cli demo
+PYTHONPATH=src python3 -m mooney_mix_align.cli shadow
 PYTHONPATH=src python3 -m mooney_mix_align.cli bench --items 1500 --batch-size 50
 PYTHONPATH=src python3 -m mooney_mix_align.cli fault-replay
 PYTHONPATH=src python3 -m mooney_mix_align.cli serve --host 0.0.0.0 --port 8000
