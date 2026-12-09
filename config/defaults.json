@@ -1,0 +1,19 @@
+{
+  "quantum": 1000000000,
+  "default_chunk_size": 32,
+  "ridge_lambda": 1e-6,
+  "outlier_scorch_z": 4.0,
+  "sentinel_missing": [-999.0, -9999.0],
+  "default_policy": {
+    "version_id": 1,
+    "rubber_grade": "NR-SMR20",
+    "torque_center": 120.0,
+    "torque_scale": 0.01,
+    "temp_ref_c": 110.0,
+    "temp_scale": 25.0,
+    "viscosity_bias": 62.0,
+    "lr_decay": 0.92,
+    "max_grad_norm": 0.5,
+    "scorch_max_delta": 4.5
+  }
+}
